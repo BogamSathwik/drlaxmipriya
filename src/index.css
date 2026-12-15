@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  /* SLV Healthcare Clinic — warm ivory & deep plum identity */
+  --color-ivory: #f5efe9;
+  --color-cream: #fbf8f5;
+  --color-plum: #49363b;
+  --color-plum-deep: #382a2f;
+  --color-rose: #b98d91;
+  --color-blush: #ead9d7;
+  --color-beige: #d9c9c5;
+  --color-body: #75636a;
+  --color-star: #c9973f;
+
+  /* Aliases kept for shared components */
+  --color-primary: #49363b;
+  --color-primary-dark: #382a2f;
+  --color-sage: #b98d91;
+  --color-sage-light: #d9c9c5;
+  --color-mist: #f5efe9;
+  --color-soft: #ead9d7;
+  --color-ink: #49363b;
+  --color-muted: #75636a;
+  --color-line: #e6d8d1;
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(73, 54, 59, 0.05), 0 18px 44px -20px rgba(73, 54, 59, 0.25);
+  --shadow-lift: 0 2px 4px rgba(73, 54, 59, 0.06), 0 32px 64px -24px rgba(73, 54, 59, 0.38);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  overflow-x: clip;
+}
+
+body {
+  @apply bg-ivory text-body font-sans antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Faster, frustration-free tapping on touch devices */
+a, button, input, textarea, select, label {
+  touch-action: manipulation;
+}
+
+/* Keep headings from leaving single orphan words on narrow screens */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+@media (max-width: 639px) {
+  .reveal {
+    transform: translateY(16px);
+  }
+}
+
+/* Guard rails against any single element widening the mobile layout */
+iframe, img, svg, video { max-width: 100%; }
+.grid > * { min-width: 0; }
+
+::selection {
+  background: #49363b;
+  color: #f5efe9;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-float, .animate-float-slow, .animate-drift { animation: none !important; }
+}
+
+/* Subtle dot texture for hero */
+.dot-grid {
+  background-image: radial-gradient(rgba(185, 141, 145, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.ring-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.animate-float { animation: floaty 6s ease-in-out infinite; }
+.animate-float-slow { animation: floaty 8s ease-in-out infinite; }
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(14px, -18px) scale(1.06); }
+}
+.animate-drift { animation: drift 12s ease-in-out infinite; }
+
+:focus-visible {
+  outline: 3px solid rgba(185, 141, 145, 0.65);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
